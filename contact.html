@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | DineTech – Devis Rapide à Djougou, Bénin</title>
+<title>Contact | DineTech - Devis Rapide à Djougou, Bénin</title>
 <meta name="description" content="Contactez DineTech à Djougou, Bénin pour un devis : réparation téléphone & PC, maintenance informatique, création de site web, design graphique. Réponse rapide par WhatsApp.">
 <meta name="keywords" content="contact DineTech, devis réparation Djougou, contact informaticien Djougou, WhatsApp DineTech, devis site web Bénin">
 <link rel="canonical" href="https://www.dinetech.site/contact.html">
@@ -190,6 +190,31 @@ section{padding:20px 24px 90px}
 .form-success{display:none;margin-top:18px;background:#E3FBF3;border:1px solid #BEF0DD;color:#0B7A56;padding:14px 18px;border-radius:12px;font-size:.9rem;text-align:center}
 .form-success.show{display:block}
 
+/* ---------- Form : ajouts ---------- */
+.field label .opt{font-weight:400;color:var(--ink-soft);font-size:.78rem}
+.field.invalid textarea,.field.invalid select{border-color:#D64550;background:#FEF0F1}
+.dyn-box{display:none;background:var(--bg-alt);border:1px dashed #CBD5E1;border-radius:14px;padding:18px 18px 0;margin-bottom:20px}
+.dyn-box.show{display:block;animation:fadeIn .3s var(--ease)}
+.dyn-box .field input,.dyn-box .field select{background:#fff}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.form-actions{display:grid;gap:12px;margin-top:6px}
+.btn-wa{background:#fff;color:#0B7A56;border:1px solid #BEF0DD}
+.btn-wa:hover{transform:translateY(-3px);background:#E3FBF3}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--ink)}
+.btn[disabled]{opacity:.65;cursor:progress;transform:none!important}
+.form-error{display:none;margin-top:18px;background:#FEF0F1;border:1px solid #F6C9CD;color:#B3303B;padding:14px 18px;border-radius:12px;font-size:.9rem}
+.form-error.show{display:block}
+.form-error .fb{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.form-error .fb a{font-weight:600;text-decoration:underline}
+.done{display:none;text-align:center;padding:14px 0}
+.done.show{display:block}
+.done .tick{width:68px;height:68px;border-radius:50%;background:#E3FBF3;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;margin:0 auto 18px}
+.done h3{font-size:1.4rem;margin-bottom:6px}
+.done .ref{display:inline-block;font-family:var(--font-mono);background:#EAF1FE;border:1px solid #D3E1FC;color:var(--primary-dark);padding:8px 18px;border-radius:10px;margin:14px 0;font-weight:500;letter-spacing:.04em}
+.done p{color:var(--ink-soft);font-size:.95rem;max-width:420px;margin:0 auto}
+.done .row-btn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
 .faq{max-width:820px;margin:90px auto 0}
 .faq-item{border-bottom:1px solid var(--line);padding:22px 0}
 .faq-item summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -299,7 +324,7 @@ footer{background:#0F1720;color:#C7D0DC;padding:64px 24px 28px}
             <div class="ic">🕒</div>
             <div class="txt">
               <div class="lbl">Disponibilité</div>
-              <span>Tous les jours, 08h – 20h</span>
+              <span>Tous les jours, 08h - 20h</span>
             </div>
           </div>
         </div>
@@ -315,39 +340,65 @@ footer{background:#0F1720;color:#C7D0DC;padding:64px 24px 28px}
       </div>
 
       <div class="form-card">
-        <h3>Envoyer une demande</h3>
-        <p class="hint">Remplissez ce formulaire, il ouvrira votre messagerie avec un email pré-rempli à envoyer.</p>
-        <form id="contactForm" novalidate>
-          <input type="text" name="website" id="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="field-row">
-            <div class="field">
-              <label for="fname">Nom complet</label>
-              <input type="text" id="fname" required placeholder="Votre nom">
+        <div id="formWrap">
+          <h3>Envoyer une demande</h3>
+          <p class="hint">Décrivez votre besoin, DineTech vous répond en général en quelques heures, tous les jours de 08h à 20h.</p>
+          <form id="contactForm" novalidate>
+            <input type="text" name="website" id="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="field-row">
+              <div class="field" id="fnameField">
+                <label for="fname">Nom complet</label>
+                <input type="text" id="fname" autocomplete="name" placeholder="Votre nom" maxlength="120">
+                <span class="field-error">Indiquez votre nom.</span>
+              </div>
+              <div class="field" id="fphoneField">
+                <label for="fphone">Téléphone / WhatsApp</label>
+                <input type="tel" id="fphone" autocomplete="tel" placeholder="+229 ..." maxlength="40">
+                <span class="field-error">Numéro invalide. Vérifiez les chiffres.</span>
+              </div>
             </div>
-            <div class="field" id="fphoneField">
-              <label for="fphone">Téléphone / WhatsApp</label>
-              <input type="tel" id="fphone" placeholder="+229 XX XX XX XX" pattern="^(\+229)?[0-9\s]{8,15}$">
-              <span class="field-error" id="fphoneError">Format attendu : +229 suivi de 8 chiffres</span>
+            <div class="field-row">
+              <div class="field" id="femailField">
+                <label for="femail">E-mail <span class="opt">(facultatif)</span></label>
+                <input type="email" id="femail" autocomplete="email" placeholder="vous@exemple.com" maxlength="120">
+                <span class="field-error">Adresse e-mail invalide.</span>
+              </div>
+              <div class="field">
+                <label for="fservice">Service concerné</label>
+                <select id="fservice">
+                  <option>Réparation téléphone</option>
+                  <option>Maintenance informatique</option>
+                  <option>Création de site web</option>
+                  <option>Design graphique</option>
+                  <option>Autre demande</option>
+                </select>
+              </div>
             </div>
+            <div class="dyn-box" id="dynBox"><div class="field-row" id="dynFields"></div></div>
+            <div class="field" id="fmsgField">
+              <label for="fmsg">Votre message</label>
+              <textarea id="fmsg" placeholder="Décrivez votre besoin..." maxlength="3000"></textarea>
+              <span class="field-error">Décrivez votre besoin en quelques mots.</span>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="sendBtn" style="width:100%;justify-content:center">📩 Envoyer ma demande</button>
+              <button type="button" class="btn btn-wa" id="waBtn" style="width:100%;justify-content:center">💬 Envoyer via WhatsApp</button>
+            </div>
+            <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+            <p class="form-note">Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre. Vos informations servent uniquement à traiter votre demande.</p>
+          </form>
+        </div>
+
+        <div class="done" id="donePanel" role="status" aria-live="polite">
+          <div class="tick">✓</div>
+          <h3>Demande bien reçue</h3>
+          <div class="ref" id="doneRef"></div>
+          <p id="doneMsg"></p>
+          <div class="row-btn">
+            <a class="btn btn-primary" id="doneWa" href="#" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+            <button type="button" class="btn btn-ghost" id="newBtn">Nouvelle demande</button>
           </div>
-          <div class="field">
-            <label for="fservice">Service concerné</label>
-            <select id="fservice">
-              <option>Réparation téléphone</option>
-              <option>Maintenance informatique</option>
-              <option>Création de site web</option>
-              <option>Design graphique</option>
-              <option>Autre demande</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fmsg">Votre message</label>
-            <textarea id="fmsg" required placeholder="Décrivez votre besoin..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">📩 Envoyer par email</button>
-          <p class="form-note">En envoyant ce formulaire, votre application email s'ouvrira avec votre message pré-rempli à destination de DineTech.</p>
-          <div class="form-success" id="formSuccess">✅ Votre messagerie s'ouvre avec le message prêt à envoyer !</div>
-        </form>
+        </div>
       </div>
 
     </div>
@@ -443,51 +494,228 @@ mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => 
   burger.setAttribute('aria-expanded', false);
 }));
 
-/* Formulaire -> mailto pré-rempli, avec honeypot + validation */
-document.getElementById('contactForm').addEventListener('submit', function(e){
-  e.preventDefault();
+/* Formulaire : envoi réel (Google Sheet + e-mails), repli WhatsApp / e-mail */
+(function(){
+  const FORM_URL = 'https://script.google.com/macros/s/AKfycbxg50BeCmU2SDheeoZIrHj9QNjBQVvmRe0ZuRJeRrwnUQqTKyQwl2rm7knNofdpJZiSrA/exec';
+  const WA_NUM = '22991175358';
+  const MAIL = 'dinetechnet@gmail.com';
+  const startedAt = Date.now();
 
-  /* Honeypot anti-spam : si rempli, on ignore silencieusement */
-  if (document.getElementById('hp').value !== '') return;
+  const SERVICE_FIELDS = {
+    'Réparation téléphone': [
+      {label: 'Marque et modèle', type: 'text', ph: 'Ex : Samsung A14, iPhone 11'},
+      {label: 'Type de panne', type: 'select', opts: ['Écran cassé', 'Batterie / charge', "Ne s'allume pas", 'Déblocage / FRP', 'Problème logiciel', 'Autre']}
+    ],
+    'Maintenance informatique': [
+      {label: "Type d'appareil", type: 'select', opts: ['PC portable', 'PC fixe', 'Autre']},
+      {label: 'Besoin', type: 'select', opts: ['Installation de Windows', 'Lenteur / virus', 'Panne matérielle', 'Maintenance générale', 'Autre']}
+    ],
+    'Création de site web': [
+      {label: 'Type de projet', type: 'select', opts: ['Site vitrine', "Site d'ONG / institution", 'Boutique en ligne', 'Application web', 'Autre']},
+      {label: 'Délai souhaité', type: 'select', opts: ['Urgent (moins de 2 semaines)', 'Dans le mois', 'Pas pressé']}
+    ],
+    'Design graphique': [
+      {label: 'Besoin', type: 'select', opts: ['Logo', 'Affiche / flyer', 'Carte de visite', 'Identité visuelle complète', 'Autre']},
+      {label: 'Délai souhaité', type: 'select', opts: ['Urgent (quelques jours)', 'Dans le mois', 'Pas pressé']}
+    ],
+    'Autre demande': []
+  };
 
-  const nameEl = document.getElementById('fname');
-  const phoneEl = document.getElementById('fphone');
-  const msgEl = document.getElementById('fmsg');
-  const phoneField = document.getElementById('fphoneField');
-  let valid = true;
+  const $ = id => document.getElementById(id);
+  const form = $('contactForm');
+  const serviceEl = $('fservice');
+  const dynBox = $('dynBox');
+  const dynFields = $('dynFields');
+  const errorEl = $('formError');
+  const sendBtn = $('sendBtn');
+  const waBtn = $('waBtn');
 
-  if (!nameEl.value.trim()) { nameEl.style.borderColor = '#D64550'; valid = false; }
-  else { nameEl.style.borderColor = ''; }
+  function renderDyn(){
+    const list = SERVICE_FIELDS[serviceEl.value] || [];
+    dynFields.innerHTML = '';
+    list.forEach(function(f, i){
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      const lab = document.createElement('label');
+      lab.htmlFor = 'dyn' + i;
+      lab.textContent = f.label;
+      let inp;
+      if (f.type === 'select') {
+        inp = document.createElement('select');
+        inp.add(new Option('Choisir...', ''));
+        f.opts.forEach(function(o){ inp.add(new Option(o, o)); });
+      } else {
+        inp = document.createElement('input');
+        inp.type = 'text';
+        inp.placeholder = f.ph || '';
+        inp.maxLength = 80;
+      }
+      inp.id = 'dyn' + i;
+      wrap.appendChild(lab);
+      wrap.appendChild(inp);
+      dynFields.appendChild(wrap);
+    });
+    dynBox.classList.toggle('show', list.length > 0);
+  }
+  serviceEl.addEventListener('change', renderDyn);
+  renderDyn();
 
-  if (!msgEl.value.trim()) { msgEl.style.borderColor = '#D64550'; valid = false; }
-  else { msgEl.style.borderColor = ''; }
-
-  if (phoneEl.value.trim() && !phoneEl.checkValidity()) {
-    phoneField.classList.add('invalid');
-    valid = false;
-  } else {
-    phoneField.classList.remove('invalid');
+  function collect(){
+    const list = SERVICE_FIELDS[serviceEl.value] || [];
+    const parts = [];
+    list.forEach(function(f, i){
+      const el = $('dyn' + i);
+      const v = el ? el.value.trim() : '';
+      if (v) parts.push(f.label + ' : ' + v);
+    });
+    return {
+      nom: $('fname').value.trim(),
+      tel: $('fphone').value.trim(),
+      email: $('femail').value.trim(),
+      service: serviceEl.value,
+      details: parts.join(' | '),
+      message: $('fmsg').value.trim()
+    };
   }
 
-  if (!valid) return;
+  function summary(d, ref){
+    return (ref ? 'Référence : ' + ref + '\n' : '') +
+      'Nom : ' + d.nom + '\n' +
+      'Téléphone : ' + (d.tel || '-') + '\n' +
+      'E-mail : ' + (d.email || '-') + '\n' +
+      'Service : ' + d.service +
+      (d.details ? '\nPrécisions : ' + d.details : '') +
+      '\n\nMessage :\n' + d.message;
+  }
 
-  const name = nameEl.value.trim();
-  const phone = phoneEl.value.trim();
-  const service = document.getElementById('fservice').value;
-  const msg = msgEl.value.trim();
-  const subject = encodeURIComponent('Demande de devis DineTech - ' + service);
-  const body = encodeURIComponent(
-    'Nom : ' + name + '\n' +
-    'Téléphone : ' + (phone || 'Non renseigné') + '\n' +
-    'Service : ' + service + '\n\n' +
-    'Message :\n' + msg
-  );
-  window.location.href = 'mailto:dinetechnet@gmail.com?subject=' + subject + '&body=' + body;
+  function waLink(text){
+    return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text.slice(0, 1400));
+  }
 
-  const successEl = document.getElementById('formSuccess');
-  successEl.classList.add('show');
-  setTimeout(() => successEl.classList.remove('show'), 6000);
-});
+  function setInvalid(id, bad){
+    $(id).classList.toggle('invalid', !!bad);
+    return !!bad;
+  }
+
+  function hideError(){
+    errorEl.classList.remove('show');
+    errorEl.textContent = '';
+  }
+
+  function showError(msg, fallbackData){
+    errorEl.textContent = msg;
+    if (fallbackData) {
+      const fb = document.createElement('div');
+      fb.className = 'fb';
+      const a1 = document.createElement('a');
+      a1.href = waLink('Bonjour DineTech,\n' + summary(fallbackData));
+      a1.target = '_blank';
+      a1.rel = 'noopener';
+      a1.textContent = '💬 Envoyer par WhatsApp';
+      const a2 = document.createElement('a');
+      a2.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande DineTech - ' + fallbackData.service) + '&body=' + encodeURIComponent(summary(fallbackData));
+      a2.textContent = '✉️ Envoyer par e-mail';
+      fb.appendChild(a1);
+      fb.appendChild(a2);
+      errorEl.appendChild(fb);
+    }
+    errorEl.classList.add('show');
+  }
+
+  function validate(d, forWA){
+    hideError();
+    let bad = false;
+    bad = setInvalid('fnameField', !d.nom) || bad;
+    bad = setInvalid('fmsgField', !d.message) || bad;
+    const telBad = d.tel && !/^\+?[0-9]{8,15}$/.test(d.tel.replace(/[\s.\-()]/g, ''));
+    const mailBad = d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email);
+    bad = setInvalid('fphoneField', telBad) || bad;
+    bad = setInvalid('femailField', mailBad) || bad;
+    if (bad) { showError('Vérifiez les champs en rouge.'); return false; }
+    if (!forWA && !d.tel && !d.email) {
+      showError('Indiquez au moins un téléphone ou un e-mail pour que nous puissions vous répondre.');
+      return false;
+    }
+    return true;
+  }
+
+  function makeRef(){
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let suffix = '';
+    for (let i = 0; i < 4; i++) suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+    const n = new Date();
+    const yy = String(n.getFullYear()).slice(2);
+    const mm = String(n.getMonth() + 1).padStart(2, '0');
+    const dd = String(n.getDate()).padStart(2, '0');
+    return 'DT-' + yy + mm + dd + '-' + suffix;
+  }
+
+  function setBusy(b){
+    sendBtn.disabled = b;
+    waBtn.disabled = b;
+    sendBtn.textContent = b ? 'Envoi en cours...' : '📩 Envoyer ma demande';
+  }
+
+  function showDone(ref, d){
+    $('formWrap').style.display = 'none';
+    $('doneRef').textContent = ref;
+    $('doneMsg').textContent = d.email
+      ? "Un accusé de réception vient d'être envoyé à " + d.email + ". DineTech vous répond en général en quelques heures, tous les jours de 08h à 20h."
+      : 'DineTech vous répond en général en quelques heures, tous les jours de 08h à 20h, au ' + d.tel + '.';
+    $('doneWa').href = waLink('Bonjour DineTech, je viens d\'envoyer la demande ' + ref + '.');
+    const panel = $('donePanel');
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if ($('hp').value !== '') return; /* anti-spam : champ piège */
+    const d = collect();
+    if (!validate(d, false)) return;
+
+    if (FORM_URL.indexOf('COLLE_ICI') === 0) {
+      showError("L'envoi direct n'est pas encore disponible. Utilisez l'un de ces moyens :", d);
+      return;
+    }
+
+    setBusy(true);
+    const ref = makeRef();
+    const payload = {
+      ref: ref, nom: d.nom, tel: d.tel, email: d.email, service: d.service,
+      details: d.details, message: d.message,
+      website: $('hp').value, elapsed: Date.now() - startedAt
+    };
+    const ctrl = new AbortController();
+    const timer = setTimeout(function(){ ctrl.abort(); }, 25000);
+    try {
+      const res = await fetch(FORM_URL, {method: 'POST', body: JSON.stringify(payload), signal: ctrl.signal});
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'erreur');
+      showDone(json.ref || ref, d);
+    } catch (err) {
+      showError("L'envoi n'a pas abouti. Réessayez, ou écrivez-nous directement :", d);
+    } finally {
+      clearTimeout(timer);
+      setBusy(false);
+    }
+  });
+
+  waBtn.addEventListener('click', function(){
+    const d = collect();
+    if (!validate(d, true)) return;
+    window.open(waLink('Bonjour DineTech,\n' + summary(d)), '_blank', 'noopener');
+  });
+
+  $('newBtn').addEventListener('click', function(){
+    form.reset();
+    renderDyn();
+    ['fnameField', 'fphoneField', 'femailField', 'fmsgField'].forEach(function(id){ $(id).classList.remove('invalid'); });
+    hideError();
+    $('donePanel').classList.remove('show');
+    $('formWrap').style.display = '';
+  });
+})();
 </script>
 
 </body>
